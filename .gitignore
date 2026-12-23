@@ -1,0 +1,14 @@
+# source material and old versions
+raw/
+# internal notes and files the page does not use
+assets/videos/README.md
+assets/videos/clips.json
+assets/videos/teaser.mp4
+assets/videos/teaser_poster.jpg
+assets/gaflow-pipeline_v4.png
+assets/gaflow_v2.png
+assets/fig2_combined_v3.png
+assets/embedding.png
+assets/setup_strip_4x1.png
+assets/teaser_source_equivariance_v5.png
+assets/param_scaling_garlic.png
