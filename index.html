@@ -526,6 +526,80 @@ footer { border-top: 0; }
 .hero-content > :nth-child(6) { animation-delay: 0.4s; }
 @media (max-width: 480px) { .logos { gap: 12px 18px; } .logos .logo-pu { height: 46px; } .logos .logo-cab { height: 36px; } }
 
+/* What an equivariant policy needs: A1 + A2 = equivariant policy */
+.eq { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: stretch; margin: 22px 0 26px; }
+.eq-card { min-width: 0; padding: 14px 16px 16px; border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-bg); }
+.eq-card.key { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.eq-card h3 { margin-top: 6px; font-size: 1.08rem; }
+.eq-card > p:last-child { font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+.eq-top { display: flex; align-items: center; gap: 8px; min-height: 24px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.eq-top span { padding: 1px 9px; border-radius: 999px; font-weight: 700; color: var(--fg); background: var(--chart-grid); }
+.eq-card.key .eq-top { color: var(--accent-ink); }
+.eq-card.key .eq-top span { color: #fff; background: #b35a00; }
+.eq-op { align-self: center; font-size: 1.7rem; font-weight: 700; color: var(--muted); }
+.eq-card svg { display: block; width: 100%; height: auto; margin: 8px 0; }
+.eq-card svg text { font: 600 11px var(--body); fill: var(--muted); }
+.eq .before { opacity: 0.45; }
+.eq .blob { fill: url(#eq-blob); }
+.eq .flow { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.eq .z { fill: var(--bg); stroke: var(--accent); stroke-width: 2.4; }
+.eq .mv { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#theory .grip { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#theory .obj { fill: var(--muted); }
+@media (max-width: 860px) {
+  .eq { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .eq-op { justify-self: center; line-height: 1.3; }
+  .eq-card svg { max-width: 340px; margin-inline: auto; }
+}
+
+/* Compatible-source table (Table 1 of the paper) as small moving pictures. */
+.srcs { --ok: #178a52; --bad: #d23f33; --src-can: #7d57b8; }
+:root[data-theme="dark"] .srcs { --ok: #3cc483; --bad: #ff6b5e; --src-can: #a98be0; }
+.srcs-grid { display: grid; grid-template-columns: 112px repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.srcs-col b, .srcs-row b { display: block; font-size: 0.98rem; line-height: 1.35; }
+.srcs-col span, .srcs-row span { display: block; font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+.srcs-row { align-self: center; }
+.srcs-cell { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 8px 12px 10px; border: 1px solid var(--chart-grid); border-radius: 12px; }
+.srcs-cell svg { display: block; width: 100%; height: auto; }
+.srcs-cell.fixed { --noise: var(--src-s1); }
+.srcs-cell.anch { --noise: var(--src-s2); }
+.srcs-cell.canon { --noise: var(--src-can); grid-column: 4; grid-row: 2 / span 3; }
+.srcs-cell.canon svg { flex: 1 1 0; min-height: 0; }
+.srcs-cell.pick { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.srcs-tag { pointer-events: none; position: absolute; top: 8px; right: 10px; padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; color: #fff; background: #b35a00; }
+.srcs-v { font-size: 0.92rem; font-weight: 700; line-height: 1.35; }
+.srcs-v i { font-style: normal; margin-right: 5px; }
+.srcs-v.ok i { color: var(--ok); } .srcs-v.bad i { color: var(--bad); }
+.srcs-why { font-size: 0.82rem; line-height: 1.4; color: var(--muted); }
+.srcs-cell.none { align-items: center; justify-content: center; text-align: center; border-style: dashed; }
+.srcs-kind { display: none; }
+.srcs-note { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+.srcs .grip { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.srcs .obj { fill: var(--muted); }
+.srcs .ghost { opacity: 0.25; }
+.srcs .dot { fill: var(--noise); fill-opacity: 0.6; }
+.srcs .ray { stroke: var(--noise); stroke-width: 2; stroke-linecap: round; stroke-opacity: 0.8; }
+.srcs .bars { fill: var(--noise); fill-opacity: 0.75; }
+.srcs .gap { stroke: var(--bad); stroke-width: 1.8; stroke-dasharray: 4 4; }
+.srcs .frame { fill: var(--noise); fill-opacity: 0.06; stroke: var(--noise); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.srcs .grip, .srcs .obj { pointer-events: none; }
+.srcs .grab { fill: transparent; cursor: grab; touch-action: none; }
+.srcs .knob .k { fill: var(--bg); stroke: var(--fg); stroke-width: 2; pointer-events: none; }
+.srcs .knob:hover .k { fill: var(--accent); }
+.srcs .dragging .grab { cursor: grabbing; }
+.srcs svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.srcs svg text { font: 600 11px var(--body); fill: var(--muted); }
+@media (max-width: 760px) {
+  .srcs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .srcs-col { display: none; }
+  .srcs-row { grid-column: 1 / -1; margin-top: 8px; }
+  .srcs-kind { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+  .srcs-cell { padding: 8px 10px 10px; }
+  .srcs-tag { top: 7px; right: 7px; font-size: 0.62rem; padding: 1px 6px; }
+  .srcs-cell.canon { grid-column: 1 / -1; grid-row: auto; margin-top: 8px; }
+  .srcs-cell.canon svg { flex: none; height: 300px; }
+}
+
 /* Light/dark switch at the right end of the nav; shows the theme it switches to. */
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="light"] .mx-stage { background: #fff; }
@@ -605,7 +679,47 @@ footer { border-top: 0; }
 
 <section id="theory" class="wrap">
   <h2>Why the Source Matters</h2>
-  <p class="lead text">A generative policy turns random noise, the source, into robot actions. When the object moves, the actions should move with it, and so should the source. The usual Gaussian stays fixed at the world origin, so it no longer matches the scene, and <b>an equivariant model cannot correct the mismatch</b>. The farther the object moves, the larger the error. In the demo below, only the anchored Gaussian follows the object, so its error stays at zero.</p>
+  <p class="lead text">Move or turn the scene, and an <strong>equivariant policy</strong> moves and turns its actions in exactly the same way, so a skill learned in one place carries over to others. A generative policy makes an action in two steps: it draws random noise, called the source, and a model turns that noise into an action. If both steps follow the scene, the whole policy does too.</p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="eq-blob"><stop offset="0" style="stop-color:var(--src-s2);stop-opacity:0.6" /><stop offset="0.45" style="stop-color:var(--src-s2);stop-opacity:0.32" /><stop offset="1" style="stop-color:var(--src-s2);stop-opacity:0" /></radialGradient>
+  </defs></svg>
+  <div class="eq">
+    <div class="eq-card key">
+      <p class="eq-top"><span>A1</span>gets less attention</p>
+      <h3>Compatible source</h3>
+      <svg viewBox="0 0 280 112" role="img" aria-label="The scene moves and the noise moves with it.">
+          <g class="before" transform="translate(50,64)"><circle class="blob" r="42" /><path class="grip" d="M-19,0H-8M7,-10H-8V10H7" /><rect class="obj" x="5" y="-5" width="10" height="10" rx="2" /></g>
+          <path class="mv" d="M118,60H164M158,55L164,60L158,65" /><text x="141" y="48" text-anchor="middle">scene moves</text>
+          <g transform="translate(224,52) rotate(-50)"><circle class="blob" r="42" /><path class="grip" d="M-19,0H-8M7,-10H-8V10H7" /><rect class="obj" x="5" y="-5" width="10" height="10" rx="2" /></g>
+        </svg>
+      <p>When the scene moves, the noise moves the same way. This is what we mean by a source that matches the scene.</p>
+    </div>
+    <div class="eq-op" aria-hidden="true">+</div>
+    <div class="eq-card">
+      <p class="eq-top"><span>A2</span>well studied</p>
+      <h3>Equivariant model</h3>
+      <svg viewBox="0 0 280 112" role="img" aria-label="The scene and the noise move, and the path from noise to action moves with them.">
+          <g class="before" transform="translate(50,64)"><path class="flow" d="M-34,20C-14,-26 8,24 30,-8" /><path class="flow" d="M22,-6L30,-8L31,0" /><circle class="z" cx="-34" cy="20" r="5" /><rect class="obj" x="33" y="-19" width="10" height="10" rx="2" /></g>
+          <path class="mv" d="M118,60H164M158,55L164,60L158,65" /><text x="141" y="48" text-anchor="middle">scene moves</text>
+          <g transform="translate(224,52) rotate(-50)"><path class="flow" d="M-34,20C-14,-26 8,24 30,-8" /><path class="flow" d="M22,-6L30,-8L31,0" /><circle class="z" cx="-34" cy="20" r="5" /><rect class="obj" x="33" y="-19" width="10" height="10" rx="2" /></g>
+        </svg>
+      <p>When the scene and the noise move, the path from noise to action moves the same way.</p>
+    </div>
+    <div class="eq-op" aria-hidden="true">=</div>
+    <div class="eq-card out">
+      <p class="eq-top">the goal</p>
+      <h3>Equivariant policy</h3>
+      <svg viewBox="0 0 280 112" role="img" aria-label="The scene moves and the action moves with it.">
+          <g class="before" transform="translate(50,64)"><g transform="translate(-22,0)"><path class="grip" d="M-19,0H-8M7,-10H-8V10H7" /></g><path class="flow" d="M-4,0H24M17,-6L24,0L17,6" /><rect class="obj" x="31" y="-5" width="10" height="10" rx="2" /></g>
+          <path class="mv" d="M118,60H164M158,55L164,60L158,65" /><text x="141" y="48" text-anchor="middle">scene moves</text>
+          <g transform="translate(224,52) rotate(-50)"><g transform="translate(-22,0)"><path class="grip" d="M-19,0H-8M7,-10H-8V10H7" /></g><path class="flow" d="M-4,0H24M17,-6L24,0L17,6" /><rect class="obj" x="31" y="-5" width="10" height="10" rx="2" /></g>
+        </svg>
+      <p>When the scene moves, the actions move the same way.</p>
+    </div>
+  </div>
+
+  <p class="lead text">Most work builds A2 into the model and still starts from a standard Gaussian. That Gaussian stays fixed at the world origin, so A1 breaks as soon as the scene shifts, and <b>an equivariant model cannot correct the mismatch</b>. The farther the object moves, the larger the error. In the demo below, all three policies satisfy A2, but only the anchored Gaussian also satisfies A1, so its error stays at zero.</p>
 
   <div class="chart-card demo" id="demo">
     <div class="demo-head">
@@ -648,9 +762,75 @@ footer { border-top: 0; }
   </div>
 </section>
 
+<section id="source-design" class="wrap">
+  <h2>What Makes a Good Source</h2>
+  <p class="lead text">An action has three parts: where the gripper goes, which way it faces, and whether it opens or closes. For each part we ask the same question: when the scene moves, does the noise still match it? It turns out that <b>only translation needs noise that follows the scene</b>. So GARLIC anchors its translation noise at the gripper, and keeps the other two fixed.</p>
+
+  <div class="chart-card srcs" id="srcs">
+    <div class="demo-head">
+      <div>
+        <h3 class="chart-title">Which noise keeps up with the scene?</h3>
+        <p class="demo-sub">Drag a gripper to move the scene; drag its round handle to turn it. All pictures move together. Colored marks are the noise, and orange outlines mark what GARLIC uses.</p>
+      </div>
+      <div class="demo-controls"><button class="demo-btn" type="button" id="srcs-play">Replay</button></div>
+    </div>
+    <div class="srcs-grid">
+      <div class="srcs-col"></div>
+      <div class="srcs-col"><b>Fixed</b><span>ignores the scene</span></div>
+      <div class="srcs-col"><b>Anchored</b><span>attached to the gripper</span></div>
+      <div class="srcs-col"><b>Canonicalized</b><span>defined in the gripper’s own frame</span></div>
+      <div class="srcs-row"><b>Translation</b><span>where to go</span></div>
+      <div class="srcs-cell fixed">
+        <span class="srcs-kind">Fixed</span>
+        <svg viewBox="0 0 260 130" data-pic="tf"></svg>
+        <p class="srcs-v bad"><i>✗</i>None works</p>
+        <p class="srcs-why">The noise is left behind.</p>
+      </div>
+      <div class="srcs-cell anch pick">
+        <span class="srcs-kind">Anchored</span><span class="srcs-tag">GARLIC</span>
+        <svg viewBox="0 0 260 130" data-pic="ta"></svg>
+        <p class="srcs-v ok"><i>✓</i>Round noise</p>
+        <p class="srcs-why">It must look the same from every direction.</p>
+      </div>
+      <div class="srcs-row"><b>Rotation</b><span>which way to face</span></div>
+      <div class="srcs-cell fixed pick">
+        <span class="srcs-kind">Fixed</span><span class="srcs-tag">GARLIC</span>
+        <svg viewBox="0 0 260 130" data-pic="rf"></svg>
+        <p class="srcs-v ok"><i>✓</i>Only uniform noise</p>
+        <p class="srcs-why">All directions equally likely, so turning changes nothing.</p>
+      </div>
+      <div class="srcs-cell anch">
+        <span class="srcs-kind">Anchored</span>
+        <svg viewBox="0 0 260 130" data-pic="ra"></svg>
+        <p class="srcs-v ok"><i>✓</i>Any noise</p>
+        <p class="srcs-why">It turns with the gripper.</p>
+      </div>
+      <div class="srcs-row"><b>Gripper</b><span>open or close</span></div>
+      <div class="srcs-cell fixed pick">
+        <span class="srcs-kind">Fixed</span><span class="srcs-tag">GARLIC</span>
+        <svg viewBox="0 0 260 130" data-pic="gf"></svg>
+        <p class="srcs-v ok"><i>✓</i>Any noise</p>
+        <p class="srcs-why">Moving the scene does not change open or close.</p>
+      </div>
+      <div class="srcs-cell anch none">
+        <span class="srcs-kind">Anchored</span>
+        <p class="srcs-v">Not needed</p>
+        <p class="srcs-why">Fixed noise already works.</p>
+      </div>
+      <div class="srcs-cell canon">
+        <span class="srcs-kind">Canonicalized</span>
+        <svg viewBox="0 0 260 400" data-pic="c"></svg>
+        <p class="srcs-v ok"><i>✓</i>Any noise, for all three parts</p>
+        <p class="srcs-why">Everything is drawn in the gripper’s frame, then moved back into the scene as one piece.</p>
+      </div>
+    </div>
+    <p class="srcs-note">Drawn in 2D for clarity; the same rules hold in 3D. The three options can be combined, part by part.</p>
+  </div>
+</section>
+
 <section id="method" class="wrap">
   <h2>Method</h2>
-  <p class="lead text">GARLIC <b>anchors a compatible source at the end-effector pose</b> and transports it with an <span class="math">SE</span>(3)-equivariant geometric-algebra transformer (GATr) flow. Together, the two make the idealized policy map exactly <span class="math">SE</span>(3)-equivariant end to end. Use the steps below to replay each component.</p>
+  <p class="lead text">GARLIC <b>anchors a compatible source at the end-effector position</b> and transports it with an <span class="math">SE</span>(3)-equivariant geometric-algebra transformer (GATr) flow. Together, the two make the idealized policy map exactly <span class="math">SE</span>(3)-equivariant end to end. Use the steps below to replay each component.</p>
   <figure class="fig-frame mx" id="mx">
     <div class="mx-bar">
       <div class="mx-steps" role="group" aria-label="Method step">
@@ -1574,6 +1754,147 @@ footer { border-top: 0; }
     fetch('assets/toy/manifest.json').then(function (r) { return r.json(); }).then(function (m) {
       M = m; draw(); prefetchAll(); tryAuto();
     }).catch(function () { poseOut.textContent = 'Could not load the demo data.'; });
+  })();
+
+  // ---------------------------------------------------------------------
+  // Compatible-source table: every picture replays the same idea, "the scene moves; does the noise follow?"
+  // ---------------------------------------------------------------------
+  (function sourceTable() {
+    var root = document.getElementById('srcs');
+    if (!root) return;
+    var SD = 15;
+    // One Gaussian draw shared by all clouds, standardized so that 90 dots look as round as the density they come from.
+    var DOTS = (function () {
+      var a = 20261226, P = [], n = 90;
+      function rnd() { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+      while (P.length < n) {
+        var r = Math.sqrt(-2 * Math.log(1 - rnd())), f = 2 * Math.PI * rnd();
+        if (r < 2.6) P.push([r * Math.cos(f), r * Math.sin(f)]);
+      }
+      [0, 1].forEach(function (c) {
+        var m = P.reduce(function (s, q) { return s + q[c]; }, 0) / n;
+        var v = Math.sqrt(P.reduce(function (s, q) { return s + (q[c] - m) * (q[c] - m); }, 0) / n);
+        P.forEach(function (q) { q[c] = (q[c] - m) / v; });
+      });
+      return P;
+    })();
+    function gaussian(key) {
+      var id = 'srcs-g-' + key, s = '<defs><radialGradient id="' + id + '">';
+      for (var k = 0; k <= 6; k++) s += '<stop offset="' + (k / 6).toFixed(3) + '" style="stop-color:var(--noise);stop-opacity:' + (k === 6 ? 0 : 0.42 * Math.exp(-k * k / 8)).toFixed(3) + '" />';
+      s += '</radialGradient></defs><circle r="' + 3 * SD + '" fill="url(#' + id + ')" />';
+      return s + DOTS.map(function (q) { return '<circle class="dot" cx="' + (q[0] * SD).toFixed(1) + '" cy="' + (q[1] * SD).toFixed(1) + '" r="1.9" />'; }).join('');
+    }
+    function rays(degs, r0, r1) {
+      return degs.map(function (d) {
+        var c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180);
+        return '<line class="ray" x1="' + (r0 * c).toFixed(1) + '" y1="' + (r0 * s).toFixed(1) + '" x2="' + (r1 * c).toFixed(1) + '" y2="' + (r1 * s).toFixed(1) + '" />';
+      }).join('');
+    }
+    var EVEN = [], NEAR = [-52, -37, -27, -19, -12, -6, 0, 5, 11, 18, 29, 44, 66];
+    for (var d = 0; d < 360; d += 15) EVEN.push(d);
+    var HAND = '<path class="grip" d="M-19,0H-8M7,-10H-8V10H7" /><rect class="obj" x="5" y="-5" width="10" height="10" rx="2" />';
+    var BARS = '<g class="bars"><rect x="186" y="38" width="20" height="60" rx="3" /><rect x="220" y="66" width="20" height="32" rx="3" /></g>' +
+               '<text x="196" y="114" text-anchor="middle">open</text><text x="230" y="114" text-anchor="middle">close</text>';
+    // One scene pose (a, b in [0, 1], heading in degrees) drives every picture; box = the range [x0, x1, y0, y1] it maps to.
+    var START = [0.12, 0.8, -15], pose = START.slice();
+    var PICS = {
+      tf: { box: [46, 214, 60, 90], at: 'stay', gap: true, name: 'Fixed translation noise' },
+      ta: { box: [46, 214, 60, 90], at: 'move', name: 'Anchored translation noise' },
+      rf: { box: [130, 130, 66, 66], noise: rays(EVEN, 36, 52), at: 'stay', name: 'Fixed rotation noise' },
+      ra: { box: [130, 130, 66, 66], noise: rays(NEAR, 36, 52), at: 'both', name: 'Anchored rotation noise' },
+      gf: { box: [36, 142, 34, 96], noise: '', at: 'stay', still: BARS, name: 'Fixed gripper noise' },
+      c: { box: [98, 162, 98, 302], at: 'both', scale: 1.1, name: 'Canonicalized noise',
+           frame: '<rect class="frame" x="-62" y="-62" width="124" height="124" rx="10" />', extra: rays(NEAR, 46, 58) }
+    };
+    function place(P, q) { var b = P.box; return [b[0] + (b[1] - b[0]) * q[0], b[2] + (b[3] - b[2]) * q[1]]; }
+    var pics = Array.prototype.map.call(root.querySelectorAll('svg[data-pic]'), function (el) {
+      var key = el.getAttribute('data-pic'), P = PICS[key], a = place(P, START), sc = P.scale ? ' scale(' + P.scale + ')' : '';
+      var T0 = 'translate(' + a[0] + ',' + a[1] + ')', turnOnly = P.box[0] === P.box[1];
+      var noise = P.noise != null ? P.noise : (P.frame || '') + gaussian(key) + (P.extra || '');
+      el.innerHTML = '<g class="ghost" transform="' + T0 + ' rotate(' + START[2] + ')' + sc + '">' + HAND + '</g>' + (P.still || '') +
+        '<g class="n" transform="' + T0 + '">' + noise + '</g>' + (P.gap ? '<line class="gap" />' : '') +
+        '<g class="h"><circle class="grab" data-do="' + (turnOnly ? 'turn' : 'move') + '" r="' + (turnOnly ? 54 : 24) + '" />' + HAND +
+        '<g class="knob" data-do="turn"><circle class="grab" cx="27" r="11" /><circle class="k" cx="27" r="4.5" /></g></g>';
+      el.setAttribute('tabindex', '0'); el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', P.name + '. Arrow keys move the scene, Q and E turn it.');
+      return { el: el, P: P, sc: sc, home: a, n: el.querySelector('.n'), h: el.querySelector('.h'), gap: el.querySelector('.gap') };
+    });
+    function draw() {
+      pics.forEach(function (p) {
+        var q = place(p.P, pose), mv = 'translate(' + q[0].toFixed(2) + ',' + q[1].toFixed(2) + ')', full = mv + ' rotate(' + pose[2].toFixed(2) + ')' + p.sc;
+        p.h.setAttribute('transform', full);
+        if (p.P.at !== 'stay') p.n.setAttribute('transform', p.P.at === 'move' ? mv : full);
+        if (p.gap) {   // from the noise center to just short of the gripper
+          var dx = q[0] - p.home[0], dy = q[1] - p.home[1], L = Math.hypot(dx, dy), f = L > 30 ? (L - 22) / L : 0;
+          p.gap.style.display = f ? '' : 'none';
+          p.gap.setAttribute('x1', p.home[0]); p.gap.setAttribute('y1', p.home[1]);
+          p.gap.setAttribute('x2', p.home[0] + dx * f); p.gap.setAttribute('y2', p.home[1] + dy * f);
+        }
+      });
+    }
+
+    // --- playback: once when first on screen, then on request; it stops as soon as the reader takes over
+    var KEYS = [[0, START], [0.5, START], [2.0, [0.55, 0.95, 35]], [2.5, [0.55, 0.95, 35]], [4.3, [0.9, 0.15, -75]]];
+    var run = 0, touched = false, END = KEYS[KEYS.length - 1];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function poseAt(t) {
+      var i = 1; while (i < KEYS.length - 1 && t > KEYS[i][0]) i++;
+      var A = KEYS[i - 1], B = KEYS[i], u = Math.max(0, Math.min(1, (t - A[0]) / (B[0] - A[0]))); u = u * u * (3 - 2 * u);
+      pose = A[1].map(function (v, c) { return v + (B[1][c] - v) * u; });
+    }
+    function play() {
+      var id = ++run, t = 0, last = null;
+      if (reduce) { pose = END[1].slice(); draw(); return; }
+      requestAnimationFrame(function tick(now) {
+        if (id !== run) return;
+        if (last !== null) t += Math.min(0.5, (now - last) / 1000);
+        last = now; poseAt(t); draw();
+        if (t < END[0]) requestAnimationFrame(tick);
+      });
+    }
+    function takeOver() { touched = true; run++; }
+
+    // --- dragging any picture moves the one shared scene
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    pics.forEach(function (p) {
+      var el = p.el, drag = null;
+      function at(ev) { var m = el.getScreenCTM().inverse(); return [m.a * ev.clientX + m.c * ev.clientY + m.e, m.b * ev.clientX + m.d * ev.clientY + m.f]; }
+      function ang(z) { var c = place(p.P, pose); return Math.atan2(z[1] - c[1], z[0] - c[0]) * 180 / Math.PI; }
+      el.addEventListener('pointerdown', function (ev) {
+        var g = ev.target.closest('[data-do]');
+        if (!g || drag || ev.button) return;
+        takeOver();
+        var z = at(ev), c = place(p.P, pose);
+        drag = { id: ev.pointerId, turn: g.getAttribute('data-do') === 'turn', dx: c[0] - z[0], dy: c[1] - z[1], last: ang(z) };
+        el.setPointerCapture(ev.pointerId); el.classList.add('dragging'); ev.preventDefault();
+      });
+      el.addEventListener('pointermove', function (ev) {
+        if (!drag || ev.pointerId !== drag.id) return;
+        var z = at(ev), b = p.P.box;
+        if (drag.turn) { var n = ang(z); pose[2] += ((n - drag.last + 540) % 360) - 180; drag.last = n; }
+        else { pose[0] = clamp01((z[0] + drag.dx - b[0]) / (b[1] - b[0])); pose[1] = clamp01((z[1] + drag.dy - b[2]) / (b[3] - b[2])); }
+        draw();
+      });
+      function end(ev) { if (drag && ev.pointerId === drag.id) { drag = null; el.classList.remove('dragging'); } }
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (e) { el.addEventListener(e, end); });
+      el.addEventListener('touchstart', function (ev) { if (ev.target.closest('[data-do]')) ev.preventDefault(); }, { passive: false });   // drag instead of scrolling, only on the gripper
+      el.addEventListener('keydown', function (ev) {
+        var k = ev.key, d = ev.shiftKey ? 0.2 : 0.05, a = ev.shiftKey ? 15 : 5;
+        if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        var m = { ArrowLeft: [-d, 0, 0], ArrowRight: [d, 0, 0], ArrowUp: [0, -d, 0], ArrowDown: [0, d, 0], q: [0, 0, -a], Q: [0, 0, -a], e: [0, 0, a], E: [0, 0, a] }[k];
+        if (!m) return;
+        takeOver(); ev.preventDefault();
+        pose = [clamp01(pose[0] + m[0]), clamp01(pose[1] + m[1]), pose[2] + m[2]]; draw();
+      });
+    });
+    document.getElementById('srcs-play').addEventListener('click', play);
+    if ('IntersectionObserver' in window && !reduce) {
+      draw();
+      var io = new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); if (!touched) play(); }
+      }, { threshold: 0.35 });
+      io.observe(root.querySelector('.srcs-grid'));
+    } else { pose = END[1].slice(); draw(); }
   })();
 
   // Copy BibTeX
